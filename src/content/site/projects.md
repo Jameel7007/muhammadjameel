@@ -3,6 +3,10 @@
 # appears in the Projects section on the homepage — no code change needed.
 # linkLabel is optional and defaults to "Visit".
 projects:
+  - title: The Setting-Out
+    description: A portfolio made the way its projects are made. One brass point, a compass circle, a grid of octagons and squares, and then a zellige floor laid ring by ring around it — click anywhere and the floor lifts and is laid again from there. Six works follow, each introduced by a figure of its own geometry, drawn as you scroll and undrawn as you scroll back.
+    link: https://jameel7007.github.io/portfolio-2/
+    linkLabel: Visit
   - title: Zellige Configurator
     description: Design a zellige panel and take it to a workshop. Choose the centerpiece, the size, and eight glazes, and see it hung on a wall or laid in a floor as the sun moves. Every tile is a true cut shape, so the page counts the pieces glaze by glaze and draws the cut plan at real size — built on the pattern engine of Rosette in Tesserae.
     link: https://jameel7007.github.io/zellige-configurator/
