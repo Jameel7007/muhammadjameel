@@ -3,6 +3,10 @@
 # appears in the Projects section on the homepage — no code change needed.
 # linkLabel is optional and defaults to "Visit".
 projects:
+  - title: The Sufi Enneagram
+    description: An instrument of inlaid brass, imagined after the metalwork of thirteenth-century Khorasan and folded by hand. Laleh Bakhtiar's reading supplies the figure, and Naṣīr al-Dīn al-Ṭūsī the names of the nine illnesses of the soul. Turn three missing virtues over their hinges and each lands exactly on its point of balance — then the center opens, and candlelight gives way to noon.
+    link: https://jameel7007.github.io/sufi-enneagram/
+    linkLabel: Fold the leaves
   - title: The Setting-Out
     description: A portfolio made the way its projects are made. One brass point, a compass circle, a grid of octagons and squares, and then a zellige floor laid ring by ring around it — click anywhere and the floor lifts and is laid again from there. Six works follow, each introduced by a figure of its own geometry, drawn as you scroll and undrawn as you scroll back.
     link: https://jameel7007.github.io/portfolio-2/
