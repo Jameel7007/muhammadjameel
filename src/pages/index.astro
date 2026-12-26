@@ -5,6 +5,7 @@ import BioSection from '../components/BioSection.astro';
 import DocumentsList from '../components/DocumentsList.astro';
 import PostRow from '../components/PostRow.astro';
 import ProjectsList from '../components/ProjectsList.astro';
+import VideoList from '../components/VideoList.astro';
 import { getPublishedPosts, longDate, readingTime } from '../lib/posts';
 
 // Featured-plus-recent: one flagged post gets the large treatment,
@@ -133,6 +134,13 @@ const coverColors = {
           ))
         }
       </div>
+    </div>
+  </section>
+
+  <section id="video" class="section">
+    <div class="inner-max">
+      <div class="section-label" data-reveal>Video</div>
+      <VideoList />
     </div>
   </section>
 

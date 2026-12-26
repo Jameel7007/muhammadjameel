@@ -71,6 +71,16 @@ const site = defineCollection({
         })
       )
       .optional(),
+    // videos.md
+    videos: z
+      .array(
+        z.object({
+          title: z.string(),
+          // The 11-character code in the share link, not the whole address.
+          youtubeId: z.string().regex(/^[\w-]{11}$/),
+        })
+      )
+      .optional(),
     // documents.md
     documents: z
       .array(
