@@ -104,6 +104,23 @@ const videos = entry?.data.videos ?? [];
     transform: translate(-50%, -50%) scale(1.06);
   }
 
+  /* On a phone the centered button would sit on the title lettered into
+     the still, so it moves to the corner. */
+  @media (max-width: 600px) {
+    .video-play {
+      top: auto;
+      left: auto;
+      right: 14px;
+      bottom: 14px;
+      width: 48px;
+      transform: none;
+    }
+
+    .video-poster:hover .video-play {
+      transform: scale(1.06);
+    }
+  }
+
   /* Created by the script below, so Astro's scoping can't reach it. */
   .video-frame :global(iframe) {
     display: block;
