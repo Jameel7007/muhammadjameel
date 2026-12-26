@@ -1,0 +1,217 @@
+---
+import { getEntry } from 'astro:content';
+
+// Video list copy lives in src/content/site/videos.md. Only the still image
+// loads with the page; YouTube's player (its no-cookie version) replaces it
+// on click. Without JavaScript the still is a plain link to YouTube.
+const entry = await getEntry('site', 'videos');
+const videos = entry?.data.videos ?? [];
+---
+
+<div class="video-list">
+  {
+    videos.map((video) => {
+      const watchUrl = `https://www.youtube.com/watch?v=${video.youtubeId}`;
+      return (
+        <div class="video" data-reveal>
+          <div class="video-frame">
+            <a
+              href={watchUrl}
+              class="video-poster"
+              data-youtube-id={video.youtubeId}
+              data-title={video.title}
+              aria-label={`Play video: ${video.title}`}
+            >
+              <img
+                src={`https://i.ytimg.com/vi/${video.youtubeId}/maxresdefault.jpg`}
+                alt=""
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+              <svg class="video-play" viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="40" />
+                <path d="M32 24 L58 40 L32 56 Z" />
+              </svg>
+            </a>
+          </div>
+          <div class="video-caption">
+            <h3 class="video-title">{video.title}</h3>
+            <a href={watchUrl} target="_blank" rel="noopener" class="video-link">
+              <span class="video-link-text">Watch on YouTube</span>
+              <span class="video-arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </div>
+        </div>
+      );
+    })
+  }
+</div>
+
+<style>
+  .video-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(64px, 9vh, 96px);
+  }
+
+  /* The frame holds 16:9 from the start, so nothing shifts when the still
+     arrives or when the player takes its place. */
+  .video-frame {
+    aspect-ratio: 16 / 9;
+    background: var(--color-ink);
+  }
+
+  .video-poster {
+    position: relative;
+    display: block;
+    height: 100%;
+  }
+
+  .video-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-poster:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  .video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(56px, 7vw, 80px);
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s var(--ease);
+  }
+
+  .video-play circle {
+    fill: var(--color-cream);
+  }
+
+  .video-play path {
+    fill: var(--color-ink);
+  }
+
+  .video-poster:hover .video-play {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+
+  /* On a phone the centered button would sit on the title lettered into
+     the still, so it moves to the corner. */
+  @media (max-width: 600px) {
+    .video-play {
+      top: auto;
+      left: auto;
+      right: 14px;
+      bottom: 14px;
+      width: 48px;
+      transform: none;
+    }
+
+    .video-poster:hover .video-play {
+      transform: scale(1.06);
+    }
+  }
+
+  /* Created by the script below, so Astro's scoping can't reach it. */
+  .video-frame :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* Same title and link treatment as the Projects rows. */
+  .video-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px clamp(24px, 4vw, 56px);
+    padding-top: 22px;
+  }
+
+  .video-title {
+    margin: 0;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(21px, 2.4vw, 26px);
+    line-height: 1.3;
+  }
+
+  .video-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3em;
+    font-style: italic;
+    font-size: var(--text-ui);
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 8px 0;
+  }
+
+  .video-link:hover {
+    color: var(--color-accent);
+  }
+
+  .video-link-text {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 2px;
+  }
+
+  .video-arrow {
+    display: inline-block;
+    transition: transform 0.18s var(--ease);
+  }
+
+  .video-link:hover .video-arrow {
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .video-play,
+    .video-arrow {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('.video-poster').forEach((poster) => {
+    const play = () => {
+      const { youtubeId, title } = poster.dataset;
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&playsinline=1&rel=0`;
+      player.title = title ?? '';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      // YouTube refuses to play an embed that sends no referrer.
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      poster.replaceWith(player);
+      player.focus();
+    };
+
+    // With the script running the still is a play button, not a link.
+    poster.setAttribute('role', 'button');
+    poster.addEventListener('click', (event) => {
+      // Leave open-in-new-tab clicks alone.
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      play();
+    });
+    poster.addEventListener('keydown', (event) => {
+      if (event.key !== ' ') return;
+      event.preventDefault();
+      play();
+    });
+  });
+</script>
