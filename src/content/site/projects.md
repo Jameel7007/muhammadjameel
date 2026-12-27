@@ -3,6 +3,10 @@
 # appears in the Projects section on the homepage — no code change needed.
 # linkLabel is optional and defaults to "Visit".
 projects:
+  - title: Dhikr Beads
+    description: A strand of wooden prayer beads to count with and to hold. It lies on grey stone beside a latticed window, ninety-nine beads or thirty-three, in six woods and under five lights named for the five daily prayers. Tap to pass a bead with each phrase of the dhikr after prayer, or pull one and the whole strand lifts into your hand.
+    link: https://jameel7007.github.io/dhikr-beads/
+    linkLabel: Pick up the strand
   - title: The Sufi Enneagram
     description: An instrument of inlaid brass, imagined after the metalwork of thirteenth-century Khorasan and folded by hand. Laleh Bakhtiar's reading supplies the figure, and Naṣīr al-Dīn al-Ṭūsī the names of the nine illnesses of the soul. Turn three missing virtues over their hinges and each lands exactly on its point of balance — then the center opens, and candlelight gives way to noon.
     link: https://jameel7007.github.io/sufi-enneagram/
