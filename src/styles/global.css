@@ -147,6 +147,19 @@ img {
   }
 }
 
+/* The narrowest phones (320px): monogram and five links on one line,
+   with the margin kept on both sides. */
+@media (max-width: 359px) {
+  .site-nav {
+    padding-inline: 16px;
+  }
+
+  .site-nav nav {
+    gap: 0;
+    font-size: 15px;
+  }
+}
+
 /* ---- Sections ------------------------------------------------------------ */
 .section {
   background: var(--color-bg);
@@ -192,6 +205,7 @@ img {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
 }
 
 .post-row h3 {
@@ -213,7 +227,8 @@ img {
 .post-row .post-meta,
 .post-meta {
   display: flex;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 4px 18px;
   font-size: var(--text-meta);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -489,6 +504,24 @@ img {
   color: inherit;
   border-bottom: 1px solid var(--rule);
   padding-bottom: 3px;
+}
+
+/* Under a finger, the small links answer across about 44px, not only on
+   the word itself. Nothing visible changes. */
+@media (pointer: coarse) {
+  .link-underline,
+  .hero-links a,
+  .social a {
+    position: relative;
+  }
+
+  .link-underline::after,
+  .hero-links a::after,
+  .social a::after {
+    content: '';
+    position: absolute;
+    inset: -9px -8px;
+  }
 }
 
 .link-underline:hover {

@@ -34,8 +34,8 @@ const shortParagraphs =
     <Image
       src={portrait}
       alt="Muhammad Jameel"
-      widths={[420, 840]}
-      sizes="(max-width: 767px) 100vw, 420px"
+      widths={[420, 840, 1200]}
+      sizes={`(max-width: 767px) min(100vw, 420px), ${variant === 'short' ? 600 : 420}px`}
     />
   </div>
   <div class="bio-text" data-reveal>
@@ -60,7 +60,7 @@ const shortParagraphs =
 <style>
   .bio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: clamp(44px, 6vw, 96px);
     align-items: start;
   }
@@ -83,7 +83,8 @@ const shortParagraphs =
        than the 3:4 portrait, which left an empty band under the photo.
        Stretch the portrait to the text column's height (object-fit crop)
        so both columns end together and the section height is driven by
-       its content. */
+       its content. The crop is taller than 3:4, so the picture behind it
+       is wider than the 420px that show: hence the 600px in `sizes`. */
     .bio-grid.short {
       align-items: stretch;
     }

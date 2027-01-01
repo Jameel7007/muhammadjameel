@@ -248,6 +248,23 @@ const coverColors = {
     }
   }
 
+  /* A phone on its side: the name, the word under it and the links share
+     one short screen, with room between them. */
+  @media (max-height: 480px) {
+    .hero {
+      padding: 64px 24px 30px;
+      gap: 20px;
+    }
+
+    .hero-center {
+      gap: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(46px, 8.5vw, 64px);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero h1,
     .hero-sub,
@@ -488,6 +505,12 @@ const coverColors = {
     flex-wrap: wrap;
     align-items: baseline;
     gap: 14px 28px;
+  }
+
+  /* the button opts out of stretching elsewhere; here it shares the
+     baseline with the PDF link beside it */
+  .book-buy .btn-outline {
+    align-self: baseline;
   }
 
   .book-desc {
