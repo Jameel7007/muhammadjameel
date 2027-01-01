@@ -3,6 +3,14 @@
 # appears in the Projects section on the homepage — no code change needed.
 # linkLabel is optional and defaults to "Visit".
 projects:
+  - title: The Horizons and the Selves
+    description: A brass astrolabe with two faces, named for a verse of the Qurʾan (41:53). One face holds the sky over your city at this moment, and you turn the star net by hand to move through the day. The other holds the twenty-eight mansions of the moon, each with its letter, as Ibn ʿArabī sets them out in the Futūḥāt. It opens from a single point and returns to it, and it can be drawn on paper for any of forty-three cities, to print and cut out.
+    link: https://jameel7007.github.io/afaq/
+    linkLabel: Turn the sky
+  - title: Muqarnas
+    description: A medieval stalactite vault drawn, solved, and raised before the camera, from a single thirteenth-century plan and al-Kāshī's fifteenth-century method — one module, one curve, one table of measures, rebuilt tier on tier in three dimensions. Stand beneath it, cut it open, move the sun across it, and set side by side the four different vaults that one plan allows.
+    link: https://jameel7007.github.io/muqarnas-workshop/
+    linkLabel: Stand under the vault
   - title: Dhikr Beads
     description: A strand of wooden prayer beads to count with and to hold. It lies on grey stone beside a latticed window, ninety-nine beads or thirty-three, in six woods and under five lights named for the five daily prayers. Tap to pass a bead with each phrase of the dhikr after prayer, or pull one and the whole strand lifts into your hand.
     link: https://jameel7007.github.io/dhikr-beads/
@@ -31,10 +39,6 @@ projects:
     description: The Theology of Time, October 15, 1972. A sister reads teachings circulating in the Honorable Elijah Muhammad's name, and he stops her, one claim at a time. The full exchange, transcribed word for word and set to the original recording.
     link: https://muhammadjameel.com/lectures/other-than-the-truth/
     linkLabel: Read and listen
-  - title: Muqarnas
-    description: A medieval stalactite vault drawn, solved, and raised before the camera, from a single thirteenth-century plan and al-Kāshī's fifteenth-century method — one module, one curve, one table of measures, rebuilt tier on tier in three dimensions.
-    link: https://jameel7007.github.io/muqarnas/
-    linkLabel: Visit
   - title: Masters of the Design
     description: A mathematically generated Sufi Enneagram becomes a field for the eleven Naqshbandi principles. The geometry is sourced; the responsive motions are a contemporary interpretation.
     link: https://jameel7007.github.io/masters-of-design-geometry-study/
